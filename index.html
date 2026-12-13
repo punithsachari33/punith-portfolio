@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punith | Computer Science &amp; AI/ML Developer Portfolio</title>
+
+  <!-- SEO & Social Metadata -->
+  <meta name="description" content="Portfolio of Punith — Third-year B.E. Computer Science (AI &amp; ML) student at Sapthagiri NPS University, Bangalore. Explore Python, Web Development, AI/ML projects, education, and resume." />
+  <meta name="keywords" content="Punith, Portfolio, Computer Science, AI, Machine Learning, Python Developer, Web Developer, Bangalore, Sapthagiri NPS University, Deepfake Detection, FitGuide" />
+  <meta name="author" content="Punith" />
+  <meta name="theme-color" content="#080B14" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Punith | Engineering Student &amp; AI/ML Developer" />
+  <meta property="og:description" content="Third-year B.E. Computer Science (AI &amp; ML) student building practical software with Python, Web Technologies, and AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/profile.webp" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080B14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-weight='700' font-size='30'%3EP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Animated Ambient Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="orb orb-purple"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-cyan"></div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo" aria-label="Punith Home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-text">Punith<span class="brand-dot">.</span></span>
+      </a>
+
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="assets/resume.pdf" download="Punith_Resume.pdf" class="btn btn-sm btn-glow nav-resume-btn" data-resume-link>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Resume</span>
+        </a>
+
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileBackdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-head">
+        <span class="brand-text">Punith<span class="brand-dot">.</span></span>
+        <button class="mobile-close" id="mobileClose" type="button" aria-label="Close navigation menu">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="#education" class="mobile-nav-link">Education</a></li>
+        <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a href="assets/resume.pdf" download="Punith_Resume.pdf" class="btn btn-primary btn-full" data-resume-link>
+          Download Resume
+        </a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full" data-resume-view>
+          View Resume
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge hero-enter" style="--enter-delay: 40ms;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>B.E. Computer Science (AI &amp; ML) &bull; Bangalore, India</span>
+          </div>
+
+          <h1 class="hero-title hero-enter" style="--enter-delay: 120ms;">
+            Hi, I&rsquo;m <span class="gradient-text">Punith</span>.
+          </h1>
+
+          <div class="hero-typing-wrap hero-enter" style="--enter-delay: 200ms;" aria-live="polite">
+            <span class="typing-prefix" aria-hidden="true">&gt;_</span>
+            <span class="typing-text" id="typingText">Engineering Student</span>
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-subtitle hero-enter" style="--enter-delay: 280ms;">
+            Building Intelligent Solutions Through Code.
+          </p>
+
+          <p class="hero-description hero-enter" style="--enter-delay: 340ms;">
+            Third-year Computer Science Engineering student specializing in AI &amp; ML at Sapthagiri NPS University, focused on software development, Python, web technologies, and practical problem solving.
+          </p>
+
+          <div class="hero-cta hero-enter" style="--enter-delay: 420ms;">
+            <a href="assets/resume.pdf" download="Punith_Resume.pdf" class="btn btn-primary btn-glow" data-resume-link>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Resume</span>
+            </a>
+
+            <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-resume-view>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>View Resume</span>
+            </a>
+
+            <a href="#projects" class="btn btn-secondary">
+              <span>Explore Projects</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <div class="hero-socials hero-enter" style="--enter-delay: 500ms;">
+            <span class="socials-label">Connect</span>
+            <div class="socials-list">
+              <a
+                href="https://github.com/punithsachari33"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill social-github"
+                aria-label="Visit Punith on GitHub (opens in a new tab)"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/punith-s-achari-9467bb403?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill social-linkedin"
+                aria-label="Visit Punith on LinkedIn (opens in a new tab)"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="mailto:punithsachari33@gmail.com" class="social-pill" aria-label="Email Punith">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait Column -->
+        <div class="hero-visual hero-enter" style="--enter-delay: 240ms;">
+          <div class="portrait-wrapper">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <img
+                src="assets/profile.webp"
+                alt="Punith — Computer Science Engineering student portrait"
+                class="portrait-img"
+                width="768"
+                height="1024"
+                decoding="async"
+                fetchpriority="high"
+                id="profilePhoto"
+              />
+            </div>
+
+            <div class="floating-card floating-card-top glass-card">
+              <span class="fc-dot fc-dot-purple" aria-hidden="true"></span>
+              <div>
+                <p class="fc-label">Focus</p>
+                <p class="fc-value">AI &amp; Machine Learning</p>
+              </div>
+            </div>
+
+            <div class="floating-card floating-card-bottom glass-card">
+              <span class="fc-dot fc-dot-blue" aria-hidden="true"></span>
+              <div>
+                <p class="fc-label">Hackathon 2026</p>
+                <p class="fc-value">Top 10 Finalist</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 / About Me</span>
+          <h2 class="section-title">Turning curiosity into <span class="gradient-text">practical software</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio glass-card spotlight-card reveal">
+            <div class="about-quote-mark" aria-hidden="true">&ldquo;</div>
+            <p class="about-lead">
+              I am a third-year Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning at <strong>Sapthagiri NPS University</strong>. I am interested in software development, web technologies, and emerging fields like artificial intelligence and cybersecurity, with a focus on building practical solutions.
+            </p>
+            <div class="about-tags">
+              <span class="info-chip">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Bangalore, India
+              </span>
+              <span class="info-chip">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                B.E. CSE (AI &amp; ML) &bull; 2024&ndash;2028
+              </span>
+              <span class="info-chip">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                English, Kannada, Hindi
+              </span>
+            </div>
+          </div>
+
+          <div class="about-highlights">
+            <article class="highlight-card glass-card spotlight-card reveal" data-delay="80">
+              <div class="highlight-icon purple-glow">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/></svg>
+              </div>
+              <div>
+                <h3>AI &amp; ML Engineering Student</h3>
+                <p>Pursuing B.E. in Computer Science (AI &amp; ML) at Sapthagiri NPS University with an 8.0 CGPA.</p>
+              </div>
+            </article>
+
+            <article class="highlight-card glass-card spotlight-card reveal" data-delay="160">
+              <div class="highlight-icon blue-glow">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div>
+                <h3>Software &amp; Web Foundations</h3>
+                <p>Experience with Python, Java, C, web development, MySQL, OOP, and Data Structures &amp; Algorithms.</p>
+              </div>
+            </article>
+
+            <article class="highlight-card glass-card spotlight-card reveal" data-delay="240">
+              <div class="highlight-icon purple-glow">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div>
+                <h3>Hackathon &amp; Team Collaborator</h3>
+                <p>Top 10 finalist at College-level Hackathon 2026 building practical AI-driven applications.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 / Technical Skills</span>
+          <h2 class="section-title">Technologies &amp; <span class="gradient-text">Core Foundations</span></h2>
+          <p class="section-subtitle">Programming languages, tools, and computer science concepts from my coursework and projects.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card glass-card spotlight-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-3 0-3 2-3 2v3h6V4s0-2-3-2z"/><path d="M9 7H5a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h2"/><path d="M12 22c3 0 3-2 3-2v-3H9v3s0 2 3 2z"/><path d="M15 17h4a3 3 0 0 0 3-3v-4a3 3 0 0 0-3-3h-2"/><circle cx="10.5" cy="4.5" r="0.6" fill="currentColor"/><circle cx="13.5" cy="19.5" r="0.6" fill="currentColor"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Language</span>
+              <h3>Python</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="40">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Language</span>
+              <h3>Java</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="80">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M15 9.5a4 4 0 1 0 0 5"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Language</span>
+              <h3>C</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="120">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Web</span>
+              <h3>Web Development</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="160">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Web</span>
+              <h3>HTML &amp; CSS</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="200">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Database</span>
+              <h3>MySQL</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="240">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Tools</span>
+              <h3>Git &amp; GitHub</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="280">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Tools</span>
+              <h3>VS Code</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="320">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Core</span>
+              <h3>OOP</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="360">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><line x1="10.8" y1="7.2" x2="7.2" y2="15.8"/><line x1="13.2" y1="7.2" x2="16.8" y2="15.8"/><line x1="8.5" y1="18" x2="15.5" y2="18"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Core</span>
+              <h3>Data Structures &amp; Algorithms</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="400">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Core</span>
+              <h3>Machine Learning</h3>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card spotlight-card reveal" data-delay="440">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Core</span>
+              <h3>Networks &amp; Security</h3>
+            </div>
+          </article>
+        </div>
+
+        <div class="core-topics glass-card reveal" data-delay="120">
+          <span class="topics-label">Additional Coursework Focus:</span>
+          <div class="topics-list">
+            <span class="tech-tag">Computer Networks</span>
+            <span class="tech-tag">Cryptography &amp; Network Security</span>
+            <span class="tech-tag">Ethical Hacking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 / Projects</span>
+          <h2 class="section-title">Applied AI &amp; <span class="gradient-text">Software Projects</span></h2>
+          <p class="section-subtitle">Practical team projects built across hackathons and coursework.</p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Featured Project 1 -->
+          <article class="project-showcase glass-card spotlight-card reveal">
+            <div class="project-visual">
+              <div class="forensics-graphic" aria-hidden="true">
+                <div class="scan-frame">
+                  <div class="scan-line"></div>
+                  <div class="scan-node scan-node-1"></div>
+                  <div class="scan-node scan-node-2"></div>
+                  <div class="scan-node scan-node-3"></div>
+                  <div class="scan-code">
+                    <span>MODEL: MULTIMODAL_FORENSICS</span>
+                    <span>TARGET: VIDEO_AUTHENTICITY</span>
+                    <span>STATUS: TOP_10_HACKATHON_2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-badges">
+                <span class="achievement-pill">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                  Top 10 &ndash; College-level Hackathon 2026
+                </span>
+                <span class="team-pill">Team Project</span>
+              </div>
+
+              <h3 class="project-title">Multimodal Digital Forensics and Deepfake Detection</h3>
+
+              <p class="project-description">
+                Team project developed during College-level Hackathon 2026. Built a system that detects deepfake and AI-generated fake videos, contributing to both frontend and backend development.
+              </p>
+
+              <ul class="project-points">
+                <li>Detects deepfake and AI-generated fake videos using Python and AI tools.</li>
+                <li>Worked on both the frontend interface and backend integration.</li>
+                <li>Recognized in the Top 10 at College-level Hackathon 2026.</li>
+              </ul>
+
+              <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">AI Tools</span>
+                <span class="tech-tag">Frontend</span>
+                <span class="tech-tag">Backend</span>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/punithsachari33"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+
+                <a
+                  href="https://lnkd.in/p/gS8T9EzR"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-glow"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <span>Live Demo</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 (from uploaded resume) -->
+          <article class="project-card glass-card spotlight-card reveal" data-delay="120">
+            <div class="project-body">
+              <div class="project-badges">
+                <span class="team-pill">Team Project</span>
+                <span class="category-pill">Healthcare AI</span>
+              </div>
+
+              <h3 class="project-title">FitGuide &mdash; Exercise Recommendation Chatbot</h3>
+
+              <p class="project-description">
+                Built a healthcare chatbot that recommends daily exercises for every age group, aimed at people who follow social-media fitness influencers without proper guidance.
+              </p>
+
+              <ul class="project-points">
+                <li>Added Family Mode and a Weekly Reflection feature for personalized fitness tracking.</li>
+                <li>Enabled users to describe their condition in their own words instead of choosing from a fixed list.</li>
+              </ul>
+
+              <div class="project-tech">
+                <span class="tech-tag">Chatbot</span>
+                <span class="tech-tag">Natural Language Input</span>
+                <span class="tech-tag">Family Mode</span>
+                <span class="tech-tag">Weekly Reflection</span>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/punithsachari33"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION SECTION ==================== -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 / Education</span>
+          <h2 class="section-title">Academic <span class="gradient-text">Timeline</span></h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="timeline-top">
+                <span class="timeline-period">2024 &ndash; 2028</span>
+                <span class="timeline-score">CGPA: 8.0</span>
+              </div>
+              <h3>Sapthagiri NPS University</h3>
+              <p class="timeline-degree">B.E. Computer Science (Artificial Intelligence &amp; Machine Learning)</p>
+              <p class="timeline-location">Bangalore, India</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="100">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="timeline-top">
+                <span class="timeline-period">2024</span>
+                <span class="timeline-score">80%</span>
+              </div>
+              <h3>Jawahar Navodaya Vidyalaya, Udupi</h3>
+              <p class="timeline-degree">Class XII &ndash; CBSE</p>
+              <p class="timeline-location">Udupi, Karnataka</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="200">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="timeline-top">
+                <span class="timeline-period">2022</span>
+                <span class="timeline-score">78%</span>
+              </div>
+              <h3>Jawahar Navodaya Vidyalaya, Udupi</h3>
+              <p class="timeline-degree">Class X &ndash; CBSE</p>
+              <p class="timeline-location">Udupi, Karnataka</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & CERTIFICATIONS SECTION ==================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 / Experience &amp; Achievements</span>
+          <h2 class="section-title">Hackathons, Team Projects &amp; <span class="gradient-text">Credentials</span></h2>
+          <p class="section-subtitle">Hands-on engineering experience from hackathons, collaborative builds, and technical workshops.</p>
+        </div>
+
+        <div class="achievement-banner glass-card spotlight-card reveal">
+          <div class="achievement-trophy" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <div class="achievement-content">
+            <span class="section-tag">Achievement</span>
+            <h3>Top 10 &ndash; College-level Hackathon 2026</h3>
+            <p>Awarded Top 10 placement for developing the Multimodal Digital Forensics and Deepfake Detection team project.</p>
+          </div>
+          <div class="achievement-year">2026</div>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card glass-card spotlight-card reveal">
+            <div class="exp-top">
+              <span class="exp-type">Hackathon Experience</span>
+              <span class="exp-date">2026</span>
+            </div>
+            <h3>Team Developer &mdash; College-level Hackathon</h3>
+            <p>Built <em>Multimodal Digital Forensics and Deepfake Detection</em> using Python and AI tools, working across both frontend and backend integration to place in the Top 10.</p>
+          </article>
+
+          <article class="experience-card glass-card spotlight-card reveal" data-delay="90">
+            <div class="exp-top">
+              <span class="exp-type">Collaborative Build</span>
+              <span class="exp-date">Team Project</span>
+            </div>
+            <h3>Team Developer &mdash; FitGuide Chatbot</h3>
+            <p>Contributed to a healthcare exercise recommendation chatbot supporting every age group, Family Mode, Weekly Reflection, and natural-language condition input.</p>
+          </article>
+        </div>
+
+        <div class="certs-subhead reveal" id="certifications">
+          <h3>Certifications &amp; Workshops</h3>
+        </div>
+
+        <div class="certs-grid">
+          <article class="cert-card glass-card spotlight-card reveal">
+            <div class="cert-header">
+              <span class="cert-issuer">Cisco Networking Academy</span>
+              <span class="cert-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+            </div>
+            <h3>Apply AI: Analyze Customer Reviews</h3>
+            <p class="cert-focus">Applied Artificial Intelligence &amp; Text Analysis</p>
+          </article>
+
+          <article class="cert-card glass-card spotlight-card reveal" data-delay="60">
+            <div class="cert-header">
+              <span class="cert-issuer">Google Cloud</span>
+              <span class="cert-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+            </div>
+            <h3>Introduction to Generative AI</h3>
+            <p class="cert-focus">Generative AI Foundations &amp; Concepts</p>
+          </article>
+
+          <article class="cert-card glass-card spotlight-card reveal" data-delay="120">
+            <div class="cert-header">
+              <span class="cert-issuer">LetsUpgrade</span>
+              <span class="cert-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+            </div>
+            <h3>HTML &amp; CSS Bootcamp</h3>
+            <p class="cert-focus">Frontend Web Structure &amp; Styling</p>
+          </article>
+
+          <article class="cert-card glass-card spotlight-card reveal" data-delay="180">
+            <div class="cert-header">
+              <span class="cert-issuer">TEDxSNPSU</span>
+              <span class="cert-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+            </div>
+            <h3>Workshop on Research Methodology &amp; IPR</h3>
+            <p class="cert-focus">Research Practices &amp; Intellectual Property Rights</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">06 / Contact</span>
+          <h2 class="section-title">Let&rsquo;s <span class="gradient-text">Connect</span></h2>
+          <p class="section-subtitle">Seeking Software Developer opportunities, AI/ML collaborations, and engineering conversations.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info glass-card spotlight-card reveal">
+            <h3>Direct Contact</h3>
+            <p class="contact-intro">Reach out directly via email or phone, or connect with me on GitHub and LinkedIn.</p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:punithsachari33@gmail.com" class="contact-value">punithsachari33@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="punithsachari33@gmail.com" aria-label="Copy email address">Copy</button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:8431175903" class="contact-value">8431175903</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="8431175903" aria-label="Copy phone number">Copy</button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Bangalore, India</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a href="mailto:punithsachari33@gmail.com" class="btn btn-primary btn-glow">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Send Email</span>
+              </a>
+
+              <a
+                href="https://github.com/punithsachari33"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/punith-s-achari-9467bb403?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card spotlight-card reveal" id="contactForm" data-delay="120" novalidate>
+            <h3>Quick Email Composer</h3>
+            <p class="form-subtitle">Compose a message and launch your email client directly.</p>
+
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="name" placeholder="Enter your name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="emailSubject">Subject</label>
+              <input type="text" id="emailSubject" name="subject" placeholder="Project collaboration / Opportunity" required />
+            </div>
+
+            <div class="form-group">
+              <label for="emailMessage">Message</label>
+              <textarea id="emailMessage" name="message" rows="4" placeholder="Write your message for Punith..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-glow btn-full">
+              <span>Open in Email Client</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span class="brand-text">Punith<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">Computer Science Engineering (AI &amp; ML) &bull; Bangalore, India</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:punithsachari33@gmail.com">Email</a>
+        <a href="https://github.com/punithsachari33" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/punith-s-achari-9467bb403?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="assets/resume.pdf" download="Punith_Resume.pdf" data-resume-link>Resume</a>
+      </div>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> Punith. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
